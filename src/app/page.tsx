@@ -26,7 +26,7 @@ export default function Home() {
             </span>
             <p className="font-display mt-4 italic text-lg text-accent">{site.motto}</p>
             <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.1] tracking-tight sm:text-6xl">
-              Νομική στρατηγική με σαφήνεια, όχι με νομικίστικα.
+              Νομική στρατηγική, με ουσία.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
               {site.intro}
