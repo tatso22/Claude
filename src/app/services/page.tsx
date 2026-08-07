@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, practiceAreas } from "@/lib/site";
-import {
-  IconBriefcase,
-  IconBuilding,
-  IconFamily,
-  IconContract,
-  IconHandshake,
-  IconShield,
-  IconArrowRight,
-} from "@/components/icons";
+import { practiceAreaIcons, IconArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: `Υπηρεσίες | ${site.name}`,
   description: "Οι τομείς δικαίου που καλύπτει το EK Legal.",
 };
-
-const icons = [IconBriefcase, IconBuilding, IconFamily, IconContract, IconHandshake, IconShield];
 
 export default function ServicesPage() {
   return (
@@ -27,7 +17,7 @@ export default function ServicesPage() {
             Υπηρεσίες
           </span>
           <h1 className="font-display mt-4 max-w-2xl text-4xl tracking-tight sm:text-5xl">
-            Έξι τομείς δικαίου, μία σταθερή προσέγγιση.
+            Δώδεκα τομείς δικαίου, μία σταθερή προσέγγιση.
           </h1>
           <p className="mt-5 max-w-xl leading-relaxed text-muted">
             Κάθε υπόθεση ξεκινά με μια ειλικρινή αξιολόγηση. Παρακάτω θα
@@ -39,8 +29,8 @@ export default function ServicesPage() {
 
       <section>
         <div className="mx-auto max-w-6xl divide-y divide-line px-4 sm:px-6">
-          {practiceAreas.map((area, i) => {
-            const Icon = icons[i % icons.length];
+          {practiceAreas.map((area) => {
+            const Icon = practiceAreaIcons[area.slug];
             return (
               <div
                 key={area.slug}

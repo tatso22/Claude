@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { site, practiceAreas, process } from "@/lib/site";
-import {
-  IconBriefcase,
-  IconBuilding,
-  IconFamily,
-  IconContract,
-  IconHandshake,
-  IconShield,
-  IconArrowRight,
-} from "@/components/icons";
+import { practiceAreaIcons, IconArrowRight } from "@/components/icons";
 
-const icons = [IconBriefcase, IconBuilding, IconFamily, IconContract, IconHandshake, IconShield];
+const featuredSlugs = [
+  "emporiko-etairiko",
+  "akinita-ktimatologio",
+  "klironomiko",
+  "trapeziko",
+  "iatriko",
+  "allodapon",
+];
+const featuredAreas = featuredSlugs
+  .map((slug) => practiceAreas.find((a) => a.slug === slug))
+  .filter((a): a is (typeof practiceAreas)[number] => Boolean(a));
 
 export default function Home() {
   return (
@@ -22,14 +24,12 @@ export default function Home() {
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
               Δικηγορικό Γραφείο
             </span>
-            <h1 className="font-display mt-6 max-w-2xl text-4xl leading-[1.1] tracking-tight sm:text-6xl">
+            <p className="font-display mt-4 italic text-lg text-accent">{site.motto}</p>
+            <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.1] tracking-tight sm:text-6xl">
               Νομική στρατηγική με σαφήνεια, όχι με νομικίστικα.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              Η {site.lawyerName} και το δίκτυο συνεργαζόμενων νομικών
-              συμβούλων στηρίζουν ιδιώτες και επιχειρήσεις σε εμπορικές,
-              αστικές και οικογενειακές υποθέσεις — με σύγχρονη προσέγγιση
-              και ουσιαστική επικοινωνία σε κάθε βήμα.
+              {site.intro}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
@@ -50,7 +50,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-6 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
             {[
-              ["6", "τομείς δικαίου υπό συνεχή κάλυψη"],
+              ["12", "τομείς δικαίου υπό συνεχή κάλυψη"],
               ["48ω", "συνήθης χρόνος πρώτης απάντησης"],
               ["1:1", "προσωπική επικοινωνία σε κάθε υπόθεση"],
             ].map(([num, label]) => (
@@ -85,12 +85,12 @@ export default function Home() {
           </div>
 
           <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {practiceAreas.map((area, i) => {
-              const Icon = icons[i % icons.length];
+            {featuredAreas.map((area) => {
+              const Icon = practiceAreaIcons[area.slug];
               return (
                 <Link
                   key={area.slug}
-                  href="/services"
+                  href={`/services#${area.slug}`}
                   className="group flex flex-col gap-4 bg-background p-7 transition-colors hover:bg-accent-soft"
                 >
                   <Icon className="h-9 w-9 text-accent" />
@@ -145,11 +145,10 @@ export default function Home() {
               {site.lawyerName}
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-white/70">
-              Κάθε υπόθεση αναλαμβάνεται προσωπικά από την {site.lawyerName},
-              η οποία, όπου η φύση ή η πολυπλοκότητά της το απαιτεί,
-              συνεργάζεται με επιλεγμένο δίκτυο δικηγόρων και εξειδικευμένων
-              συμβούλων (συμβολαιογράφους, φοροτεχνικούς, μηχανικούς) —
-              ώστε να έχετε πάντα τον κατάλληλο ειδικό δίπλα σας, χωρίς να
+              Κάθε υπόθεση αναλαμβάνεται προσωπικά από την {site.lawyerName}, η οποία, όπου η
+              φύση ή η πολυπλοκότητά της το απαιτεί, συνεργάζεται με επιλεγμένο δίκτυο
+              δικηγόρων και εξειδικευμένων συμβούλων (συμβολαιογράφους, φοροτεχνικούς,
+              μηχανικούς) — ώστε να έχετε πάντα τον κατάλληλο ειδικό δίπλα σας, χωρίς να
               χάνεται η προσωπική σχέση εμπιστοσύνης.
             </p>
             <Link
@@ -171,8 +170,8 @@ export default function Home() {
               Έχετε ένα νομικό ζήτημα;
             </h2>
             <p className="mt-3 max-w-md text-muted">
-              Κλείστε ένα πρώτο, σύντομο ραντεβού και θα σας πούμε ειλικρινά
-              πού βρίσκεστε και ποια είναι τα επόμενα βήματα.
+              Κλείστε ένα πρώτο, σύντομο ραντεβού και θα σας πούμε ειλικρινά πού βρίσκεστε και
+              ποια είναι τα επόμενα βήματα.
             </p>
           </div>
           <Link

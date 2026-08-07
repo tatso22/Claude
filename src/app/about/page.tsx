@@ -5,8 +5,7 @@ import { IconArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: `Η Δικηγόρος & Ομάδα | ${site.name}`,
-  description:
-    "Γνωρίστε την Ελένη Κωνσταντίνου και το δίκτυο συνεργαζόμενων δικηγόρων και συμβούλων του EK Legal.",
+  description: `Γνωρίστε την ${site.lawyerName} και το δίκτυο συνεργαζόμενων δικηγόρων και συμβούλων του EK Legal.`,
 };
 
 const values = [
@@ -59,16 +58,18 @@ export default function AboutPage() {
 
             <div className="mt-6 space-y-4 leading-relaxed text-muted">
               <p>
-                Η {site.lawyerName} ασκεί τη δικηγορία με επίκεντρο το
-                εμπορικό, αστικό και οικογενειακό δίκαιο, συνδυάζοντας
-                στέρεη νομική κατάρτιση με μια σύγχρονη, ουσιαστική
-                προσέγγιση στην εξυπηρέτηση κάθε πελάτη.
+                Η {site.lawyerName} είναι Δικηγόρος Αθηνών και μέλος του Δικηγορικού Συλλόγου
+                Αθηνών από το {site.barSince}. Διαθέτει εμπειρία στη δικαστηριακή και
+                εξωδικαστική επίλυση διαφορών, καθώς και στη νομική συμβουλευτική σε ιδιώτες
+                και επιχειρήσεις.
               </p>
               <p>
-                Πιστεύει ότι η καλή νομική εκπροσώπηση δεν χρειάζεται να
-                είναι απρόσιτη ή δυσνόητη — γι&apos; αυτό κάθε υπόθεση
-                συνοδεύεται από σαφή ενημέρωση, ρεαλιστικό χρονοδιάγραμμα
-                και ειλικρινή αξιολόγηση των επιλογών.
+                Οι τομείς ενασχόλησής της περιλαμβάνουν το Εταιρικό και Εμπορικό Δίκαιο
+                (σύσταση και μετασχηματισμός εταιριών, εμπορικές συμβάσεις), το Πτωχευτικό
+                Δίκαιο, το Δίκαιο Ακινήτων και το Κτηματολόγιο (μεταβιβάσεις, ζητήματα
+                οροφοκτησίας, Golden Visa), καθώς και υποθέσεις Κληρονομικού και Τραπεζικού
+                Δικαίου. Ασχολείται επίσης με ζητήματα Προστασίας Καταναλωτή, Ιδιωτικής
+                Ασφάλισης και Δικαίου Τηλεπικοινωνιών.
               </p>
             </div>
 
@@ -77,15 +78,49 @@ export default function AboutPage() {
                 <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                   Μητρώο
                 </dt>
-                <dd className="mt-1 text-sm">Δικηγορικός Σύλλογος Αθηνών, ΑΜ ΧΧΧΧ</dd>
+                <dd className="mt-1 text-sm">
+                  Δικηγορικός Σύλλογος Αθηνών — μέλος από το {site.barSince}
+                </dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
                   Γλώσσες
                 </dt>
-                <dd className="mt-1 text-sm">Ελληνικά, Αγγλικά</dd>
+                <dd className="mt-1 text-sm">{site.languages.join(", ")}</dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Education & publications */}
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+          <div>
+            <h2 className="font-display text-xl tracking-tight">Σπουδές</h2>
+            <ul className="mt-6 space-y-5 border-t border-line pt-6">
+              {site.education.map((e) => (
+                <li key={e.degree}>
+                  <div className="text-sm font-medium">{e.degree}</div>
+                  <div className="mt-1 text-sm text-muted">{e.school}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl tracking-tight">Συγγραφικό έργο</h2>
+            <div className="mt-6 border-t border-line pt-6">
+              <div className="text-sm font-medium">
+                «{site.publication.title}»
+              </div>
+              <div className="mt-1 text-sm text-muted">
+                Επιμέλεια: {site.publication.editor}
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {site.publication.description}
+              </p>
+            </div>
           </div>
         </div>
       </section>

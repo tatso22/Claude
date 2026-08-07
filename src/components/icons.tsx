@@ -1,3 +1,5 @@
+import type { ComponentType } from "react";
+
 type IconProps = { className?: string };
 
 const base = "1.5" as const;
@@ -45,21 +47,79 @@ export function IconContract({ className }: IconProps) {
   );
 }
 
-export function IconHandshake({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-      <path d="M4 18l7-6 7 5 3-2 9 7-4 5-2-1" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
-      <path d="M18 17l-5 6 4 4 2-2" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
-      <path d="M25 22l-4 5 3 3" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function IconShield({ className }: IconProps) {
   return (
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
       <path d="M20 5l13 5v9c0 8.8-5.6 14.9-13 17-7.4-2.1-13-8.2-13-17v-9z" stroke="currentColor" strokeWidth={base} />
       <path d="M20 17v9M15.5 21.5L20 26l4.5-4.5" stroke="currentColor" strokeWidth={base} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IconTrendDown({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <path d="M6 14h9l-2 2 8 8 5-5h6" stroke="currentColor" strokeWidth={base} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 30h28" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
+      <path d="M6 24l4-4M32 24v-5h-5" stroke="currentColor" strokeWidth={base} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IconMapPin({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <path d="M20 35S8 24.5 8 16a12 12 0 0 1 24 0c0 8.5-12 19-12 19z" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
+      <circle cx="20" cy="16" r="4.5" stroke="currentColor" strokeWidth={base} />
+    </svg>
+  );
+}
+
+export function IconBank({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <path d="M4 15L20 6l16 9" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
+      <path d="M6 15h28v3H6z" stroke="currentColor" strokeWidth={base} strokeLinejoin="round" />
+      <path d="M9 18v13M16 18v13M24 18v13M31 18v13" stroke="currentColor" strokeWidth={base} />
+      <path d="M4 34h32" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconSignal({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <path d="M9 22a15.6 15.6 0 0 1 22 0" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
+      <path d="M14.5 27.5a8.4 8.4 0 0 1 11 0" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
+      <circle cx="20" cy="33" r="1.8" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconCross({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <circle cx="20" cy="20" r="15" stroke="currentColor" strokeWidth={base} />
+      <path d="M20 13v14M13 20h14" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconGlobe({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <circle cx="20" cy="20" r="15" stroke="currentColor" strokeWidth={base} />
+      <path d="M5 20h30M20 5c4 4 6 9.5 6 15s-2 11-6 15c-4-4-6-9.5-6-15s2-11 6-15z" stroke="currentColor" strokeWidth={base} />
+    </svg>
+  );
+}
+
+export function IconPassport({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <rect x="10" y="4" width="20" height="32" rx="2" stroke="currentColor" strokeWidth={base} />
+      <circle cx="20" cy="15" r="4" stroke="currentColor" strokeWidth={base} />
+      <path d="M14 26h12M14 30h12" stroke="currentColor" strokeWidth={base} strokeLinecap="round" />
     </svg>
   );
 }
@@ -71,3 +131,18 @@ export function IconArrowRight({ className }: IconProps) {
     </svg>
   );
 }
+
+export const practiceAreaIcons: Record<string, ComponentType<IconProps>> = {
+  "emporiko-etairiko": IconBriefcase,
+  ptocheftiko: IconTrendDown,
+  "akinita-ktimatologio": IconBuilding,
+  apallotriosi: IconMapPin,
+  klironomiko: IconContract,
+  katanalotis: IconShield,
+  trapeziko: IconBank,
+  "somateia-mko": IconFamily,
+  tilepikoinonies: IconSignal,
+  iatriko: IconCross,
+  allodapon: IconGlobe,
+  ithageneia: IconPassport,
+};
