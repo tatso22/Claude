@@ -1,97 +1,186 @@
 import Link from "next/link";
-import { getFeaturedProducts } from "@/lib/products";
-import ProductCard from "@/components/ProductCard";
+import { site, practiceAreas, process } from "@/lib/site";
+import { practiceAreaIcons, IconArrowRight } from "@/components/icons";
+
+const featuredSlugs = [
+  "emporiko-etairiko",
+  "akinita-ktimatologio",
+  "klironomiko",
+  "trapeziko",
+  "iatriko",
+  "allodapon",
+];
+const featuredAreas = featuredSlugs
+  .map((slug) => practiceAreas.find((a) => a.slug === slug))
+  .filter((a): a is (typeof practiceAreas)[number] => Boolean(a));
 
 export default function Home() {
-  const featured = getFeaturedProducts();
-
   return (
     <div>
-      <section className="border-b border-black/10 bg-[var(--foreground)] text-[var(--background)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-20 sm:px-6 sm:py-28">
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">
-            Est. for collectors, by collectors
-          </span>
-          <h1 className="font-display max-w-2xl text-4xl leading-tight tracking-wide sm:text-6xl">
-            Vintage football shirts with real history on them.
-          </h1>
-          <p className="max-w-lg text-[var(--background)]/70">
-            Every shirt in our archive is hand-sourced, graded for
-            condition, and sold as a one-off. No reprints, no reissues —
-            just the real terrace classics.
-          </p>
-          <div className="flex flex-wrap gap-4 pt-2">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+              Δικηγορικό Γραφείο
+            </span>
+            <p className="font-display mt-4 italic text-lg text-accent">{site.motto}</p>
+            <h1 className="font-display mt-3 max-w-2xl text-4xl leading-[1.1] tracking-tight sm:text-6xl">
+              Νομική στρατηγική, με ουσία.
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+              {site.intro}
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Κλείστε ραντεβού
+                <IconArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                Δείτε τους τομείς μας
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-6 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+            {[
+              ["12", "τομείς δικαίου υπό συνεχή κάλυψη"],
+              ["48ω", "συνήθης χρόνος πρώτης απάντησης"],
+              ["1:1", "προσωπική επικοινωνία σε κάθε υπόθεση"],
+            ].map(([num, label]) => (
+              <div key={label}>
+                <div className="font-display text-3xl tracking-tight text-accent">{num}</div>
+                <div className="mt-1 text-sm text-muted">{label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Practice areas */}
+      <section className="border-t border-line bg-accent-soft/40">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+                Τομείς Δικαίου
+              </span>
+              <h2 className="font-display mt-3 text-3xl tracking-tight sm:text-4xl">
+                Πού μπορούμε να σας στηρίξουμε
+              </h2>
+            </div>
             <Link
-              href="/shop"
-              className="rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90"
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
             >
-              Shop the archive
+              Όλες οι υπηρεσίες
+              <IconArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {featuredAreas.map((area) => {
+              const Icon = practiceAreaIcons[area.slug];
+              return (
+                <Link
+                  key={area.slug}
+                  href={`/services#${area.slug}`}
+                  className="group flex flex-col gap-4 bg-background p-7 transition-colors hover:bg-accent-soft"
+                >
+                  <Icon className="h-9 w-9 text-accent" />
+                  <div>
+                    <h3 className="font-display text-lg tracking-tight">{area.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{area.summary}</p>
+                  </div>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                    Μάθετε περισσότερα
+                    <IconArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+            Πώς δουλεύουμε
+          </span>
+          <h2 className="font-display mt-3 max-w-xl text-3xl tracking-tight sm:text-4xl">
+            Μια διαδικασία σχεδιασμένη γύρω από εσάς
+          </h2>
+
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((p) => (
+              <div key={p.step} className="border-t-2 border-foreground pt-5">
+                <div className="font-display text-sm text-muted">{p.step}</div>
+                <h3 className="font-display mt-3 text-lg tracking-tight">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team teaser */}
+      <section className="border-t border-line bg-foreground text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="flex aspect-[4/5] max-w-sm items-center justify-center rounded-2xl border border-white/15 bg-white/5">
+            <span className="font-display text-7xl tracking-tight text-white/25">ΕΚ</span>
+          </div>
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">
+              Η Δικηγόρος &amp; το δίκτυο συνεργασιών
+            </span>
+            <h2 className="font-display mt-3 text-3xl tracking-tight sm:text-4xl">
+              {site.lawyerName}
+            </h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-white/70">
+              Κάθε υπόθεση αναλαμβάνεται προσωπικά από την {site.lawyerName}, η οποία, όπου η
+              φύση ή η πολυπλοκότητά της το απαιτεί, συνεργάζεται με επιλεγμένο δίκτυο
+              δικηγόρων και εξειδικευμένων συμβούλων (συμβολαιογράφους, φοροτεχνικούς,
+              μηχανικούς) — ώστε να έχετε πάντα τον κατάλληλο ειδικό δίπλα σας, χωρίς να
+              χάνεται η προσωπική σχέση εμπιστοσύνης.
+            </p>
             <Link
               href="/about"
-              className="rounded-full border border-[var(--background)]/30 px-6 py-3 text-sm font-semibold uppercase tracking-wide hover:border-[var(--background)]"
+              className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition-colors hover:border-white"
             >
-              Our story
+              Γνωρίστε μας
+              <IconArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="mb-8 flex items-end justify-between">
+      {/* CTA */}
+      <section className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-2xl tracking-wide">
-              Featured pieces
+            <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+              Έχετε ένα νομικό ζήτημα;
             </h2>
-            <p className="text-sm text-[var(--muted)]">
-              A handful of standouts from the current archive.
+            <p className="mt-3 max-w-md text-muted">
+              Κλείστε ένα πρώτο, σύντομο ραντεβού και θα σας πούμε ειλικρινά πού βρίσκεστε και
+              ποια είναι τα επόμενα βήματα.
             </p>
           </div>
           <Link
-            href="/shop"
-            className="hidden text-sm font-semibold uppercase tracking-wide text-[var(--accent)] hover:underline sm:inline"
+            href="/contact"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
-            View all →
+            Επικοινωνήστε μαζί μας
+            <IconArrowRight className="h-4 w-4" />
           </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-        <div className="mt-8 sm:hidden">
-          <Link
-            href="/shop"
-            className="text-sm font-semibold uppercase tracking-wide text-[var(--accent)] hover:underline"
-          >
-            View all →
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-black/10 bg-black/[0.02]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:grid-cols-3 sm:px-6">
-          <div>
-            <div className="font-display text-lg">Every shirt authenticated</div>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              We check tagging, print detail, and construction against the
-              original season before it goes on sale.
-            </p>
-          </div>
-          <div>
-            <div className="font-display text-lg">Honest condition grading</div>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              From Mint to Fair, we grade every piece clearly so there are
-              no surprises when it arrives.
-            </p>
-          </div>
-          <div>
-            <div className="font-display text-lg">One-off pieces</div>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Most shirts in the archive exist in a single size and
-              quantity. Once it&apos;s gone, it&apos;s gone.
-            </p>
-          </div>
         </div>
       </section>
     </div>

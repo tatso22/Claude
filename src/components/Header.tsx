@@ -1,75 +1,109 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
-import { useCart } from "@/context/CartContext";
+import { usePathname } from "next/navigation";
+
+const links = [
+  { href: "/", label: "Αρχική" },
+  { href: "/about", label: "Η Δικηγόρος & Ομάδα" },
+  { href: "/services", label: "Υπηρεσίες" },
+  { href: "/contact", label: "Επικοινωνία" },
+];
 
 export default function Header() {
-  const { itemCount } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-[var(--background)]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-display text-2xl tracking-wide text-[var(--foreground)]">
-            TERRACE CLASSICS
-          </span>
-          <span className="hidden text-xs uppercase tracking-[0.2em] text-[var(--accent)] sm:inline">
-            Vintage Football Shirts
-          </span>
+    <header className="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
+          <Image
+            src="/logo.png"
+            alt="EK Legal"
+            width={72}
+            height={40}
+            className="h-9 w-auto sm:h-10"
+            priority
+          />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium uppercase tracking-wide sm:flex">
-          <Link href="/shop" className="hover:text-[var(--accent)]">
-            Shop
-          </Link>
-          <Link href="/shop?type=Home" className="hover:text-[var(--accent)]">
-            Home Kits
-          </Link>
-          <Link href="/shop?type=Away" className="hover:text-[var(--accent)]">
-            Away Kits
-          </Link>
-          <Link href="/about" className="hover:text-[var(--accent)]">
-            About
-          </Link>
+        <nav className="hidden items-center gap-8 text-sm font-medium uppercase tracking-wide lg:flex">
+          {links.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative pb-1 transition-colors hover:text-accent ${
+                  active ? "text-accent" : "text-foreground"
+                }`}
+              >
+                {link.label}
+                <span
+                  className={`absolute -bottom-[1px] left-0 h-[2px] w-full bg-accent transition-opacity ${
+                    active ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
           <Link
-            href="/cart"
-            className="relative flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            href="/contact"
+            className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 lg:inline-block"
           >
-            Cart
-            {itemCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-xs font-bold text-white">
-                {itemCount}
-              </span>
-            )}
+            Κλείστε ραντεβού
           </Link>
           <button
-            className="sm:hidden rounded-md border border-black/10 px-3 py-2 text-sm"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label="Άνοιγμα μενού"
+            aria-expanded={menuOpen}
           >
-            ☰
+            <span className="relative block h-3 w-4">
+              <span
+                className={`absolute left-0 top-0 h-[1.5px] w-4 bg-foreground transition-transform ${
+                  menuOpen ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[6px] h-[1.5px] w-4 bg-foreground transition-opacity ${
+                  menuOpen ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[12px] h-[1.5px] w-4 bg-foreground transition-transform ${
+                  menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-black/10 px-4 py-3 text-sm font-medium uppercase tracking-wide sm:hidden">
-          <Link href="/shop" className="py-2" onClick={() => setMenuOpen(false)}>
-            Shop
-          </Link>
-          <Link href="/shop?type=Home" className="py-2" onClick={() => setMenuOpen(false)}>
-            Home Kits
-          </Link>
-          <Link href="/shop?type=Away" className="py-2" onClick={() => setMenuOpen(false)}>
-            Away Kits
-          </Link>
-          <Link href="/about" className="py-2" onClick={() => setMenuOpen(false)}>
-            About
+        <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 text-sm font-medium uppercase tracking-wide lg:hidden">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="py-2.5"
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className="mt-2 rounded-full bg-accent px-5 py-2.5 text-center text-sm font-semibold text-white"
+            onClick={() => setMenuOpen(false)}
+          >
+            Κλείστε ραντεβού
           </Link>
         </nav>
       )}
