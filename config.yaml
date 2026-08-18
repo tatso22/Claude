@@ -1,0 +1,50 @@
+# Non-secret scanner settings. API keys and the Telegram bot token/chat id are
+# read from environment variables (ODDS_API_KEY, TELEGRAM_BOT_TOKEN,
+# TELEGRAM_CHAT_ID) - see README.md.
+
+# Sport groups to scan. Must match the "group" field returned by the Odds
+# API's /v4/sports endpoint (e.g. "Soccer", "Basketball", "Tennis").
+sport_groups:
+  - Soccer
+  - Basketball
+  - Tennis
+
+# Region passed to the Odds API when `bookmakers` below is empty. "eu" covers
+# most European/Greek-market bookmakers. Ignored once `bookmakers` is set,
+# since the scanner then queries those exact books directly.
+regions: eu
+
+# Only these bookmakers (by Odds API "key", not display title) are used when
+# computing arbitrage - so alerts only ever reference books you actually hold
+# accounts with. The list below is a BEST-GUESS placeholder only.
+#
+# Before relying on this, run:
+#   python -m arbitrage_scanner.scanner --list-bookmakers
+# and cross-reference the printed keys/titles against the Greek-licensed
+# bookmakers you use. Some Greek brands (e.g. Stoiximan, Novibet, OPAP) may
+# not be covered by this API at all - if so, remove them here and see the
+# README section "If your bookmaker isn't covered" for options.
+bookmakers:
+  - stoiximan
+  - novibet
+  - williamhill
+  - betsson
+  - unibet_eu
+  - pinnacle
+  - nordicbet
+  - coolbet
+  - marathonbet
+  - onexbet
+
+# Total stake (in your currency) to split across all legs of an arbitrage bet.
+stake: 100
+
+# Minimum net profit % required before an alert is sent. Real arbitrage
+# margins are usually thin (0.5-3%); odds can move before you place all
+# legs, so don't set this too low.
+min_profit_pct: 0.5
+
+# Hours before an already-alerted opportunity is allowed to re-alert, if it's
+# still open and its profit % hasn't moved much. Avoids re-sending the same
+# alert every hour while a market stays mispriced.
+realert_hours: 6
